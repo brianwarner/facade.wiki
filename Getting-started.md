@@ -10,14 +10,14 @@ This guide will walk you through the basic setup, from clone to cron.  To make t
 
 In your home directory, clone the code:
 
-    git clone https://github.com/brianwarner/facade
+    $ git clone https://github.com/brianwarner/facade
 
 ### Resolve dependencies
 
 Navigate to the utilities directory, and run the script to install dependencies:
 
-    cd ~/facade/utilities
-    ./install_deps.sh
+    $ cd ~/facade/utilities
+    $ ./install_deps.sh
 
 ### Configure your website
 
@@ -25,7 +25,7 @@ Now that Apache is installed, set up the Document root and enable some modules.
 
 First edit the main apache2.conf:
 
-    sudo vim /etc/apache2/
+    $ sudo vim /etc/apache2/
 
 Now add the following, where _user_ is replaced by your username
 
@@ -37,12 +37,12 @@ Now add the following, where _user_ is replaced by your username
 
 Next, create the Facade site:
 
-    cd /etc/apache2/sites-available
-    sudo cp 000-default.conf facade.conf
+    $ cd /etc/apache2/sites-available
+    $ sudo cp 000-default.conf facade.conf
 
 And tweak the Facade site configuration:
 
-    sudo vim facade.conf
+    $ sudo vim facade.conf
 
 Change the DocumentRoot to match where you cloned the Facade files:
 
@@ -50,9 +50,9 @@ Change the DocumentRoot to match where you cloned the Facade files:
 
 Now, enable the site, some important modules, and restart Apache:
 
-    sudo a2ensite facade
-    sudo a2enmod rewrite
-    service apache2 reload
+    $ sudo a2ensite facade
+    $ sudo a2enmod rewrite
+    $ service apache2 reload
 
 If you're doing this on your own machine, you should be able to visit http://localhost.  It won't be pretty because setup isn't complete, but you should at least see something there.
 
@@ -60,8 +60,8 @@ If you're doing this on your own machine, you should be able to visit http://loc
 
 Now it's time to set up the database.  Assuming you have your root MySQL password, this will be easy because Facade will create everything you need.  If you don't, ask your MySQL admin to create a database for you, and make sure it uses utf8mb4 for the character set and collation.
 
-    cd ~/facade/utilities
-    python setup.py
+    $ cd ~/facade/utilities
+    $ python setup.py
 
 Select 'c' and 'yes' to create the config files.  You need these even if you already have a database.  Then follow the prompts to either add your own credentials, or to use randomly generated ones.
 
@@ -83,8 +83,8 @@ Now click on the project, and choose "Add a single repo".  Paste the URL to the 
 
 On the command line, run the worker script that clones the repo, analyzes it, and produces the summary:
 
-    cd ~/facade/utilities
-    ./facade-worker.py
+    $ cd ~/facade/utilities
+    $ ./facade-worker.py
 
 ### Check out the results
 
@@ -98,7 +98,7 @@ If you see (Unknown) affiliations, you can go to the "People" page and add mappi
 
 Facade is intended to be run on a regular basis, so that you never have to wait for current statistics. The best way to do this is to setup a cron job.
 
-    crontab -e
+    $ crontab -e
 
 Add this line to run it daily at 3am (for example). Replace "user" with your username:
 
@@ -110,7 +110,7 @@ The main way you can tell something went wrong is if analysis takes much longer 
 
 If you halt facade-worker.py, you will need to reset its status before it will run again.  This prevents it from running too often and tripping over itself.
 
-    cd ~/facade/utilities
-    ./reset-status.py
+    $ cd ~/facade/utilities
+    $ ./reset-status.py
 
 If you think something is wrong, try turning on more verbose logging on the Configuration page, and run facade-worker.py from the command line. Unless you see an explicit error, it's probably just a really long analysis.
