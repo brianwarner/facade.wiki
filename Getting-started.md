@@ -100,9 +100,11 @@ Facade is intended to be run on a regular basis, so that you never have to wait 
 
     $ crontab -e
 
-Add this line to run it daily at 3am (for example). Replace "user" with your username:
+You can run your cron job as often as you like, and Facade will generally do the right thing.  On the configuration page you can set the time between repo updates.  If Facade runs sooner than this time, it'll just ignore the repo until the time has expired.  The more often you run Facade, the faster it will process new repositories.  
 
-    0 3 * * * /usr/bin/python /home/user/facade/utilities/facade-worker.py
+Add this line to run it hourly (for example). Replace "user" with your username:
+
+    0 * * * * /usr/bin/python /home/user/facade/utilities/facade-worker.py
 
 ### How can I tell if something went wrong?
 
