@@ -48,8 +48,9 @@ Change the DocumentRoot to match where you cloned the Facade files:
 
     DocumentRoot /home/user/facade
 
-Now, enable the site, some important modules, and restart Apache:
+Now, disable the default site, enable the facade site and some important modules, and restart Apache:
 
+    $ sudo a2dissite 000-default.conf
     $ sudo a2ensite facade
     $ sudo a2enmod rewrite
     $ service apache2 reload
