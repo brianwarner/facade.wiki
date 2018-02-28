@@ -62,7 +62,7 @@ If you're doing this on your own machine, you should be able to visit http://loc
 Now it's time to set up the database.  Assuming you have your root MySQL password, this will be easy because Facade will create everything you need.  If you don't, ask your MySQL admin to create a database for you, and make sure it uses utf8mb4 for the character set and collation.
 
     $ cd ~/facade/utilities
-    $ python setup.py
+    $ ./setup.py
 
 Select 'c' and 'yes' to create the config files.  You need these even if you already have a database.  Then follow the prompts to either add your own credentials, or to use randomly generated ones.
 
@@ -105,7 +105,7 @@ You can run your cron job as often as you like, and Facade will generally do the
 
 Add this line to run it hourly (for example). Replace "user" with your username:
 
-    0 * * * * /usr/bin/python /home/user/facade/utilities/facade-worker.py
+    0 * * * * /usr/bin/python3 /home/user/facade/utilities/facade-worker.py
 
 ### How can I tell if something went wrong?
 
