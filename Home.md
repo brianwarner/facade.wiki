@@ -2,6 +2,7 @@ Facade is a tool for monitoring who is contributing code to git repositories. Wh
 
 ## Useful links:
 [[Getting started|getting-started]]
+[[Writing your own frontend UI|Writing-your-own-front-end-UI-for-Facade]]
 
 ## A note on Python versions:
 Facade has migrated from Python 2 to Python 3 for a variety of reasons.  The legacy Python 2 version is in a branch, appropriately called "python2-legacy", in case you need to stick with that.  New development will proceed using Python 3.
