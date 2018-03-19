@@ -2,6 +2,7 @@ Facade is a tool for monitoring who is contributing code to git repositories. Wh
 
 ## Useful links:
 [[Getting started|getting-started]]
+
 [[Writing your own frontend UI|Writing-your-own-front-end-UI-for-Facade]]
 
 ## A note on Python versions:
