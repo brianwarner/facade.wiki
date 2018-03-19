@@ -20,8 +20,6 @@ Anyhow, from a logistical standpoint it should be pretty straightforward to intr
 
 Basically, so long as you can feed new projects and repos into the database and edit the aliases and affiliations, the backend can do the rest.  The specifics are documented below.
 
-
-
 # Mandatory stuff to feed the analysis engine
 
 ## Adding a project
@@ -43,6 +41,18 @@ To create a new project, add the following:
 * `name` - The name of the project
 
 You can optionally add `description` and/or `website`, but these are just cosmetic.  Don't touch `id`, `recache`, or `last_modified`.
+
+## Removing a project
+
+The frontend is responsible for some cleanup when removing a project, although `facade-worker.py` does the hard work.  Here are the actions you should take to delete a project, in order:
+
+1. For each repo in `repos` where `projects_id` matches the project you're deleting:
+    * If the repo's status is still '(New)' then there aren't any files on disk. You can just delete the entry from `repos` and move on.
+    * If the repo's status is anything other than '(New)' then there may be files to clean up.  Change `status` to 'Delete' in the `repos` table, and `facade-worker.py` will do the rest the next time it runs.
+2. Delete entries from `exclude` where `projects_id` matches the project you're deleting.
+3. Set the project `name` to '(Queued for removal)' in `projects`.
+
+Next time facade-worker.py runs, it will 
 
 ## Adding a repo
 
@@ -67,6 +77,13 @@ To associate a repo with a project, add the following:
 * `status` - Set this to 'New'
 
 Don't touch `id`, `path`, `name`, or `added`.
+
+## Deleting a repository
+
+The frontend can sometimes handle cleanup when removing a repo, so long as it hasn't been cloned yet.  If it has been cloned, `facade-worker.py` will clear it the next time it runs.  Here are the actions you should take to delete a repo, in order:
+
+1. If the repo's status is still '(New)' then there aren't any files on disk. You can just delete the entry from `repos` and move on.
+2. If the repo's status is anything other than '(New)' then there may be files to clean up.  Change `status` to 'Delete' in the `repos` table, and `facade-worker.py` will do the rest the next time it runs.
 
 ## Configuration
 
