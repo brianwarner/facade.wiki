@@ -5,6 +5,10 @@ Facade is a tool for monitoring who is contributing code to git repositories. Wh
 
 [[Writing your own frontend UI|Writing-your-own-front-end-UI-for-Facade]]
 
+## Updates to the database
+
+If you've pulled new code and something seems not right, your best bet is to try running facade-worker.py.  All of the database update logic is in that script, and to the greatest extent possible Facade should detect an out-of-date database and bring it up to speed.
+
 ## A note on Python versions:
 Facade has migrated from Python 2 to Python 3 for a variety of reasons.  The legacy Python 2 version is in a branch, appropriately called "python2-legacy", in case you need to stick with that.  New development will proceed using Python 3.
 
