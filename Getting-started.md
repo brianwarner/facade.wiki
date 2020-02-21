@@ -52,6 +52,8 @@ Now add the following, where _user_ is replaced by your username
         Require all granted
     </Directory>
 
+Note that if you are editing the default <Directory/> entry (e.g. on Ubuntu), you may need to change "AllowOverride" from "None" to "All" or your Facade instance menu links will be broken.
+
 Next, create the Facade site:
 
     $ cd /etc/apache2/sites-available
